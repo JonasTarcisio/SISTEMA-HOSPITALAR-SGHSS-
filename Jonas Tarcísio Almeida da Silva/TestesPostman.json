@@ -1,0 +1,438 @@
+{
+	"info": {
+		"_postman_id": "6f70885b-4036-48ec-93cc-232dec8fe14b",
+		"name": "Sistema VidaPlus - SGHSS - Jonas Silva",
+		"description": "Nome: Jonas Tarcísio Almeida da Silva | RU: 4467376",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44462061",
+		"_collection_link": "https://warped-capsule-8847242.postman.co/workspace/VidaPlus~ea6217cb-9b56-4da2-a29a-f15ad2db1680/collection/44462061-6f70885b-4036-48ec-93cc-232dec8fe14b?action=share&source=collection_link&creator=44462061"
+	},
+	"item": [
+		{
+			"name": "Sistema",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Verificar se o sistema está funcionando"
+					},
+					"response": []
+				},
+				{
+					"name": "Home",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Página inicial do sistema"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Pacientes",
+			"item": [
+				{
+					"name": "Listar Pacientes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/patients",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"patients"
+							]
+						},
+						"description": "Listar todos os pacientes com paginação"
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Paciente por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/patients/2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"patients",
+								"2"
+							]
+						},
+						"description": "Buscar paciente específico por ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Paciente",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Maria Silva\",\n    \"email\": \"mariasilva00@email.com\",\n    \"phone\": \"(11) 99999-9999\",\n    \"birth_date\": \"1990-05-15\",\n    \"gender\": \"F\",\n    \"address\": \"Rua das Flores, 123\",\n    \"city\": \"São Paulo\",\n    \"state\": \"SP\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/patients",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"patients"
+							]
+						},
+						"description": "Criar novo paciente"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Paciente",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Maria Silva Atualizada\",\n    \"email\": \"maria.nova@email.com\",\n    \"phone\": \"(11) 99999-9999\",\n    \"birth_date\": \"1990-05-15\",\n    \"address\": \"Rua das Flores, 456\",\n    \"emergency_contact\": \"João Silva\",\n    \"emergency_phone\": \"(11) 88888-8888\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/patients/2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"patients",
+								"2"
+							]
+						},
+						"description": "Atualizar dados do paciente"
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Paciente",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/patients/{{patient_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"patients",
+								"{{patient_id}}"
+							]
+						},
+						"description": "Remover paciente do sistema"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Médicos",
+			"item": [
+				{
+					"name": "Listar Médicos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/professionals?page=1&per_page=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"professionals"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Listar todos os médicos com paginação"
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Médico por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/professionals/{{professional_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"professionals",
+								"{{professional_id}}"
+							]
+						},
+						"description": "Buscar médico específico por ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Médico",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Dr. Carlos Santos\",\n    \"email\": \"carlossantos00@hospital.com\",\n    \"phone\": \"(11) 77777-7777\",\n    \"birth_date\": \"1980-03-20\",\n    \"gender\": \"M\",\n    \"crm\": \"12225-SP\",\n    \"specialty\": \"Cardiologia\",\n    \"department\": \"Cardiologia\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/professionals",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"professionals"
+							]
+						},
+						"description": "Criar novo médico"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Médico",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Dr. Carlos Santos Atualizado\",\n    \"email\": \"carlos.novo@hospital.com\",\n    \"phone\": \"(11) 77777-7777\",\n    \"specialty\": \"Cardiologia\",\n    \"crm\": \"12345-SP\",\n    \"department\": \"Cardiologia\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/professionals/{{professional_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"professionals",
+								"{{professional_id}}"
+							]
+						},
+						"description": "Atualizar dados do médico"
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Médico",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/professionals/{{professional_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"professionals",
+								"{{professional_id}}"
+							]
+						},
+						"description": "Remover médico do sistema"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Consultas",
+			"item": [
+				{
+					"name": "Listar Consultas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/appointments?page=1&per_page=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Listar todas as consultas com paginação"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Consulta",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"patient_id\": 2,\n    \"professional_id\": 2,\n    \"duration\": 60,\n    \"appointment_date\": \"2025-09-15T00:01:00\",\n    \"appointment_type\": \"consulta\",\n    \"modality\": \"presencial\",\n    \"status\": \"scheduled\",\n    \"price\": 150.00,\n    \"notes\": \"Consulta de rotina\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/appointments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments"
+							]
+						},
+						"description": "Criar nova consulta"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Consulta",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"patient_id\": 1,\n    \"professional_id\": 1,\n    \"appointment_date\": \"2025-09-04T14:00:00\",\n    \"duration\": 90,\n    \"appointment_type\": \"consulta\",\n    \"modality\": \"presencial\",\n    \"status\": \"confirmed\",\n    \"price\": 200.00,\n    \"notes\": \"Consulta atualizada\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/appointments/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments",
+								"1"
+							]
+						},
+						"description": "Atualizar dados da consulta"
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Consulta",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/appointments/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments",
+								"1"
+							]
+						},
+						"description": "Remover consulta do sistema"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://192.168.18.55:8080",
+			"type": "string"
+		},
+		{
+			"key": "patient_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "professional_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "appointment_id",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
